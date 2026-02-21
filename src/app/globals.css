@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --header-bg: #f1f1f1;
+  --section-blue: #0ea5c6;
+  --download-red: #d32f2f;
+  --button-blue: #1976d2;
+  --content-bg: #ffffff;
+  --separator: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header-bg {
+  background-color: var(--header-bg);
+}
+
+.section-blue {
+  background-color: var(--section-blue);
+  color: white;
+  padding: 8px 15px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.download-red {
+  background-color: var(--download-red);
+  color: white;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.download-red:hover {
+  background-color: #b71c1c;
+}
+
+.button-blue {
+  background-color: var(--button-blue);
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.button-blue:hover {
+  background-color: #1565c0;
+}
+
+.separator {
+  border-bottom: 1px solid var(--separator);
+  margin: 10px 0;
+}
+
+.content-bg {
+  background-color: var(--content-bg);
+}
+
+.green-text {
+  color: #2e7d32;
+}
+
+.telegram-border {
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
+}
+
+.category-link {
+  color: var(--section-blue);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.category-link:hover {
+  color: var(--button-blue);
+}
+
+.movie-title-link {
+  color: var(--section-blue);
+  font-weight: bold;
+}
+
+.movie-title-link:hover {
+  color: var(--button-blue);
+}
+
+.search-input {
+  border: 2px solid var(--separator);
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--section-blue);
+}
