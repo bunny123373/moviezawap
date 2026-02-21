@@ -7,8 +7,13 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get('q');
 
-  if (!query || !TMDB_API_KEY) {
-    return NextResponse.json({ results: [] });
+  if (!query) {
+    return NextResponse.json({ results: [], error: 'Missing query' });
+  }
+
+  if (!TMDB_API_KEY) {
+    console.error('TMDB_API_KEY not set');
+    return NextResponse.json({ results: [], error: 'TMDB API key not configured' });
   }
 
   try {
@@ -16,6 +21,12 @@ export async function GET(request: Request) {
       `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}`
     );
     const data = await res.json();
+    
+    if (!res.ok) {
+      console.error('TMDB API error:', data);
+      return NextResponse.json({ results: [], error: data.status_message || 'TMDB error' }, { status: res.status });
+    }
+    
     return NextResponse.json({ results: data.results?.slice(0, 10) || [] });
   } catch (error) {
     console.error('TMDB search error:', error);
@@ -26,8 +37,12 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const { tmdbId } = await request.json();
 
-  if (!tmdbId || !TMDB_API_KEY) {
+  if (!tmdbId) {
     return NextResponse.json({ error: 'Missing tmdbId' }, { status: 400 });
+  }
+
+  if (!TMDB_API_KEY) {
+    return NextResponse.json({ error: 'TMDB API key not configured' }, { status: 500 });
   }
 
   try {
